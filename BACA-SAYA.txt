@@ -1,0 +1,29 @@
+JOM BELAJAR WANG! — Web App Matematik Tahun Satu
+=================================================
+
+CARA GUNA:
+1. Ekstrak (unzip) fail ini ke satu folder.
+2. Buka fail "index.html" dengan pelayar web (Chrome / Edge / Safari).
+3. Aplikasi berfungsi sepenuhnya luar talian (offline) — tiada internet diperlukan.
+
+KANDUNGAN:
+- Tab 1 "Belajar & Kira":
+  * Video pendahuluan bersuara (8 saat) — tekan butang main.
+  * Galeri wang Malaysia: syiling 5, 10, 20, 50 sen dan wang kertas RM1, RM5.
+    Tekan gambar untuk mendengar namanya disebut.
+  * "Kira Wang": tekan wang untuk mengumpul sehingga RM5 dan lihat jumlah
+    dalam ringgit dan sen.
+  * "Kedai Mini": pilih barang, bayar dengan wang, dan kira baki
+    langkah demi langkah.
+- Tab 2 "Latihan Interaktif":
+  * 10 soalan rawak setiap pusingan: kenal nilai wang, kira jumlah,
+    tambah, tolak, dan tukar RM <-> sen (semua bawah RM5).
+  * Bintang, confetti dan suara galakan. Tekan "Main Lagi" untuk soalan baharu.
+
+NOTA:
+- Butang SUARA di penjuru kanan atas menghidup/matikan suara.
+- Semua sebutan menggunakan rakaman suara AI Bahasa Melayu yang dibungkus
+  bersama aplikasi (folder assets/audio) — berfungsi pada semua peranti
+  tanpa bergantung pada suara peranti atau internet.
+- Semua gambar wang adalah ilustrasi kartun untuk tujuan pembelajaran,
+  bukan wang sebenar.

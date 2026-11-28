@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jom Belajar Wang! — Ringgit Malaysia &amp; Sen</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', sans-serif;
+    background: linear-gradient(160deg, #fef3c7 0%, #dbeafe 55%, #fce7f3 100%);
+    min-height: 100vh; color: #334155; padding: 14px;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 12px; }
+  header h1 { color: #ea580c; font-size: 1.7rem; text-shadow: 2px 2px 0 #fff; }
+  header p { color: #64748b; font-size: .9rem; }
+  .tabs { display: flex; gap: 10px; margin-bottom: 14px; }
+  .tab {
+    flex: 1; padding: 14px; border: 3px solid #fff; border-radius: 18px;
+    font-family: inherit; font-size: 1.05rem; font-weight: 700; cursor: pointer;
+    background: #fff; color: #64748b; box-shadow: 0 4px 0 #cbd5e1; transition: transform .1s;
+  }
+  .tab:active { transform: translateY(3px); box-shadow: none; }
+  .tab.active { background: #fb923c; color: #fff; box-shadow: 0 4px 0 #c2410c; border-color: #ffedd5; }
+  .tab.active.quiz-tab { background: #34d399; box-shadow: 0 4px 0 #059669; border-color: #d1fae5; }
+  .card {
+    background: #fff; border-radius: 22px; padding: 18px; margin-bottom: 16px;
+    box-shadow: 0 6px 16px rgba(0,0,0,.08); border: 3px solid #fff;
+  }
+  .card h2 { color: #0f4c81; font-size: 1.15rem; margin-bottom: 10px; }
+  .card h2 .tag {
+    display: inline-block; background: #fbbf24; color: #7c2d12; border-radius: 12px;
+    font-size: .75rem; padding: 3px 10px; vertical-align: middle; margin-left: 6px;
+  }
+  video { width: 100%; border-radius: 16px; display: block; background: #000; }
+  .hint { font-size: .82rem; color: #64748b; margin-top: 8px; }
+
+  /* Galeri wang */
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(115px, 1fr)); gap: 10px; }
+  .gCard {
+    border: 3px solid #e2e8f0; border-radius: 16px; padding: 8px; text-align: center;
+    cursor: pointer; background: #fff; transition: transform .15s, border-color .15s;
+  }
+  .gCard:hover { transform: scale(1.05); border-color: #fbbf24; }
+  .gCard img { width: 100%; height: 72px; object-fit: contain; }
+  .gCard .nm { font-weight: 700; font-size: .85rem; color: #0f4c81; }
+  .gCard .val { font-size: .75rem; color: #ea580c; font-weight: 700; }
+
+  /* Palet wang */
+  .palette { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pBtn {
+    border: 3px solid #e2e8f0; border-radius: 14px; background: #fff; cursor: pointer;
+    padding: 6px; width: 92px; text-align: center; font-family: inherit; transition: transform .1s;
+  }
+  .pBtn:active { transform: scale(.92); }
+  .pBtn:hover { border-color: #34d399; }
+  .pBtn img { width: 100%; height: 52px; object-fit: contain; pointer-events: none; }
+  .pBtn span { font-size: .78rem; font-weight: 700; color: #0f4c81; }
+
+  .tray {
+    min-height: 64px; border: 3px dashed #cbd5e1; border-radius: 14px; margin-top: 12px;
+    padding: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; background: #f8fafc;
+  }
+  .tray img { width: 44px; height: 44px; object-fit: contain; animation: pop .25s; }
+  .tray .empty { color: #94a3b8; font-size: .85rem; margin: auto; }
+  @keyframes pop { 0% { transform: scale(0); } 80% { transform: scale(1.2); } 100% { transform: scale(1); } }
+
+  .totalBox {
+    margin-top: 12px; background: #ecfdf5; border-radius: 14px; padding: 12px; text-align: center;
+  }
+  .totalBox .big { font-size: 1.7rem; font-weight: 800; color: #059669; }
+  .totalBox .conv { font-size: .85rem; color: #0f4c81; margin-top: 2px; }
+
+  .btnRow { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .btn {
+    border: none; border-radius: 14px; padding: 11px 16px; font-family: inherit;
+    font-weight: 700; font-size: .9rem; cursor: pointer; transition: transform .1s;
+  }
+  .btn:active { transform: translateY(2px); }
+  .btn-green { background: #34d399; color: #fff; box-shadow: 0 3px 0 #059669; }
+  .btn-orange { background: #fb923c; color: #fff; box-shadow: 0 3px 0 #c2410c; }
+  .btn-gray { background: #e2e8f0; color: #475569; box-shadow: 0 3px 0 #94a3b8; }
+  .btn-big { width: 100%; font-size: 1.05rem; padding: 14px; margin-top: 12px; }
+
+  /* Kedai */
+  .shopItems { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+  .sItem {
+    border: 3px solid #e2e8f0; border-radius: 16px; padding: 10px; text-align: center;
+    cursor: pointer; background: #fff; transition: transform .15s;
+  }
+  .sItem:hover { transform: scale(1.04); }
+  .sItem.sel { border-color: #fb923c; background: #fff7ed; }
+  .sItem .icon {
+    width: 52px; height: 52px; border-radius: 50%; margin: 0 auto 6px; color: #fff;
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem;
+  }
+  .sItem .nm { font-weight: 700; font-size: .85rem; }
+  .sItem .pr { color: #ea580c; font-weight: 800; font-size: .95rem; }
+
+  .steps { margin-top: 12px; display: none; }
+  .step { display: flex; gap: 10px; margin-bottom: 8px; align-items: flex-start; }
+  .step .n {
+    min-width: 26px; height: 26px; border-radius: 50%; background: #fb923c; color: #fff;
+    font-size: .8rem; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 2px;
+  }
+  .step .tx { font-size: .88rem; line-height: 1.45; }
+  .step .tx b { color: #0f4c81; }
+  .result { border-radius: 14px; padding: 12px; text-align: center; font-weight: 800; font-size: 1.05rem; margin-top: 6px; }
+  .ok { background: #dcfce7; color: #15803d; }
+  .bad { background: #fee2e2; color: #b91c1c; }
+  .exact { background: #fef9c3; color: #a16207; }
+
+  /* Kuiz */
+  .quizHead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .qProg { font-weight: 700; color: #0f4c81; font-size: .9rem; }
+  .qStars { color: #f59e0b; font-size: 1.1rem; letter-spacing: 2px; }
+  .progBar { height: 14px; background: #e2e8f0; border-radius: 8px; overflow: hidden; margin-bottom: 14px; }
+  .progFill { height: 100%; background: linear-gradient(90deg, #34d399, #fbbf24); border-radius: 8px; transition: width .4s; }
+  .qText { font-size: 1.1rem; font-weight: 700; color: #0f4c81; text-align: center; margin-bottom: 12px; }
+  .qVisual { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .qVisual img { width: 110px; height: 110px; object-fit: contain; animation: pop .3s; }
+  .qVisual img.note { width: 160px; }
+  .qVisual.small img { width: 72px; height: 72px; }
+  .qVisual.small img.note { width: 110px; }
+  .qVisual .plus { font-size: 1.6rem; font-weight: 800; color: #fb923c; align-self: center; }
+  .breakStrip { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; align-items: center; margin-top: 8px; }
+  .breakStrip img { width: 38px; height: 38px; object-fit: contain; }
+  .breakStrip .eq { font-weight: 800; color: #0f4c81; font-size: 1rem; }
+  .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .choice {
+    border: 3px solid #e2e8f0; border-radius: 16px; background: #fff; padding: 16px 10px;
+    font-family: inherit; font-size: 1.15rem; font-weight: 800; color: #0f4c81; cursor: pointer;
+    transition: transform .1s;
+  }
+  .choice:hover { border-color: #fbbf24; transform: scale(1.04); }
+  .choice.right { background: #dcfce7; border-color: #34d399; color: #15803d; }
+  .choice.wrong { background: #fee2e2; border-color: #f87171; color: #b91c1c; }
+  .choice:disabled { cursor: default; }
+  .qFb { text-align: center; font-weight: 800; font-size: 1.05rem; min-height: 30px; margin-top: 12px; }
+  .qFb.good { color: #15803d; }
+  .qFb.oops { color: #b91c1c; }
+
+  .endScreen { text-align: center; padding: 10px; }
+  .endScreen .bigStars { font-size: 2.6rem; color: #f59e0b; letter-spacing: 6px; margin: 8px 0; }
+  .endScreen .score { font-size: 1.3rem; font-weight: 800; color: #0f4c81; }
+  .endScreen .msg { color: #64748b; margin-top: 6px; }
+
+  .soundToggle {
+    position: fixed; top: 12px; right: 12px; z-index: 50; border: 3px solid #fff; border-radius: 50%;
+    width: 46px; height: 46px; background: #fbbf24; color: #7c2d12; font-weight: 800; font-size: .7rem;
+    cursor: pointer; box-shadow: 0 3px 0 #d97706; font-family: inherit;
+  }
+  .confetti {
+    position: fixed; top: -12px; width: 10px; height: 14px; z-index: 99; border-radius: 3px;
+    animation: fall linear forwards; pointer-events: none;
+  }
+  @keyframes fall { to { transform: translateY(105vh) rotate(720deg); opacity: .6; } }
+  .hidden { display: none; }
+  .bounce { animation: bounce .5s; }
+  @keyframes bounce { 0%,100% { transform: scale(1); } 40% { transform: scale(1.12) rotate(-3deg); } 70% { transform: scale(1.05) rotate(3deg); } }
+</style>
+</head>
+<body>
+<button class="soundToggle" id="soundBtn" title="Hidup/matikan suara">SUARA<br>ON</button>
+<div class="wrap">
+  <header>
+    <h1>Jom Belajar Wang!</h1>
+    <p>Ringgit Malaysia &amp; Sen &middot; Matematik Tahun Satu &middot; Nilai bawah RM5</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" id="tabBelajar">Belajar &amp; Kira</button>
+    <button class="tab quiz-tab" id="tabLatihan">Latihan Interaktif</button>
+  </div>
+
+  <!-- ============ TAB 1: BELAJAR ============ -->
+  <div id="paneBelajar">
+    <div class="card">
+      <h2>Video Pendahuluan <span class="tag">Tonton dahulu!</span></h2>
+      <video id="introVideo" controls preload="metadata" poster="assets/intro.png" src="assets/intro.mp4"></video>
+      <div class="hint">Tekan butang main untuk mendengar cikgu memperkenalkan wang Malaysia.</div>
+    </div>
+
+    <div class="card">
+      <h2>Kenali Wang Kita <span class="tag">Tekan gambar!</span></h2>
+      <div class="gallery" id="gallery"></div>
+      <div class="hint">Tekan mana-mana gambar wang untuk mendengar namanya disebut.</div>
+    </div>
+
+    <div class="card">
+      <h2>Kira Wang</h2>
+      <p class="hint" style="margin:0 0 10px;">Tekan wang untuk mengumpul sehingga RM5. Berapakah jumlahnya?</p>
+      <div class="palette" id="calcPalette"></div>
+      <div class="tray" id="calcTray"></div>
+      <div class="totalBox">
+        <div class="big" id="calcTotal">RM0.00</div>
+        <div class="conv" id="calcConv">0 sen</div>
+        <div class="breakStrip" id="calcBreak"></div>
+      </div>
+      <div class="btnRow">
+        <button class="btn btn-gray" id="calcUndo">Undur</button>
+        <button class="btn btn-orange" id="calcClear">Mula Semula</button>
+        <button class="btn btn-green" id="calcSpeak">Sebut Jumlah</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Kedai Mini <span class="tag">Cari baki!</span></h2>
+      <p class="hint" style="margin:0 0 10px;">1. Pilih satu barang &nbsp; 2. Tekan wang untuk bayar &nbsp; 3. Tekan "Kira Baki"</p>
+      <div class="shopItems" id="shopItems"></div>
+      <div class="palette" id="shopPalette" style="margin-top:12px;"></div>
+      <div class="tray" id="shopTray"></div>
+      <div class="totalBox">
+        <div class="big" id="shopPaid">RM0.00</div>
+        <div class="conv" id="shopTarget">Pilih barang dahulu</div>
+      </div>
+      <div class="btnRow">
+        <button class="btn btn-gray" id="shopUndo">Undur</button>
+        <button class="btn btn-orange" id="shopClear">Mula Semula</button>
+      </div>
+      <button class="btn btn-green btn-big" id="kiraBtn">Kira Baki</button>
+      <div class="steps" id="steps"></div>
+    </div>
+  </div>
+
+  <!-- ============ TAB 2: LATIHAN ============ -->
+  <div id="paneLatihan" class="hidden">
+    <div class="card" id="quizCard">
+      <div class="quizHead">
+        <span class="qProg" id="qProg">Soalan 1 / 10</span>
+        <span class="qStars" id="qStars">0 &#9733;</span>
+      </div>
+      <div class="progBar"><div class="progFill" id="progFill" style="width:0%"></div></div>
+      <div id="quizBody">
+        <div class="qText" id="qText"></div>
+        <div class="qVisual" id="qVisual"></div>
+        <div class="choices" id="choices"></div>
+        <div class="qFb" id="qFb"></div>
+      </div>
+      <div id="endScreen" class="endScreen hidden">
+        <div class="score" id="endScore"></div>
+        <div class="bigStars" id="endStars"></div>
+        <div class="msg" id="endMsg"></div>
+        <button class="btn btn-green btn-big" id="againBtn">Main Lagi</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var MONEY = [
+    { id:'coin5',  label:'5 sen',  sebut:'lima sen',        sen:5,   img:'assets/coin5.png?v=3',  note:false },
+    { id:'coin10', label:'10 sen', sebut:'sepuluh sen',     sen:10,  img:'assets/coin10.png?v=3', note:false },
+    { id:'coin20', label:'20 sen', sebut:'dua puluh sen',   sen:20,  img:'assets/coin20.png?v=3', note:false },
+    { id:'coin50', label:'50 sen', sebut:'lima puluh sen',  sen:50,  img:'assets/coin50.png?v=3', note:false },
+    { id:'rm1',    label:'RM1',    sebut:'satu ringgit',    sen:100, img:'assets/rm1.png?v=3',    note:true },
+    { id:'rm5',    label:'RM5',    sebut:'lima ringgit',    sen:500, img:'assets/rm5.png?v=3',    note:true }
+  ];
+  var ITEMS = [
+    { nm:'Gula-gula', ab:'G', color:'#f472b6', sen:100 },
+    { nm:'Roti',      ab:'R', color:'#d97706', sen:200 },
+    { nm:'Ais Krim',  ab:'A', color:'#38bdf8', sen:300 },
+    { nm:'Pensel',    ab:'P', color:'#0f766e', sen:50 }
+  ];
+  var HAD = 500; // RM5
+  var soundOn = true;
+  var audioCtx = null;
+
+  function $(id){ return document.getElementById(id); }
+  function fmt(sen){ return 'RM' + (sen/100).toFixed(2); }
+  function sebutTotal(sen){
+    var r = Math.floor(sen/100), s = sen%100;
+    if(sen === 0) return 'kosong';
+    var t = '';
+    if(r > 0) t += r + ' ringgit';
+    if(s > 0) t += (t ? ' ' : '') + s + ' sen';
+    return t;
+  }
+
+  /* ---------- Suara (rakaman AI Bahasa Melayu, Web Audio) ---------- */
+  var seqToken = 0, bufCache = {}, activeSources = [];
+  function loadBuf(key){
+    if(!bufCache[key]){
+      bufCache[key] = fetch('assets/audio/' + key + '.mp3?v=3')
+        .then(function(r){ return r.arrayBuffer(); })
+        .then(function(ab){
+          return new Promise(function(res, rej){ audioCtx.decodeAudioData(ab, res, rej); });
+        });
+    }
+    return bufCache[key];
+  }
+  function stopSources(){
+    activeSources.forEach(function(s){ try { s.stop(); } catch(e){} });
+    activeSources = [];
+  }
+  function playSeqFallback(keys, token){
+    var i = 0, cur = null;
+    function next(){
+      if(token !== seqToken || i >= keys.length) return;
+      cur = new Audio('assets/audio/' + keys[i++] + '.mp3?v=3');
+      cur.onended = next;
+      cur.onerror = next;
+      cur.play().catch(function(){});
+    }
+    next();
+  }
+  function playSeq(keys){
+    if(!soundOn || !keys || !keys.length) return;
+    seqToken++;
+    var token = seqToken;
+    if(location.protocol === 'file:'){ playSeqFallback(keys, token); return; }
+    try {
+      if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if(audioCtx.state === 'suspended') audioCtx.resume();
+    } catch(e){ playSeqFallback(keys, token); return; }
+    stopSources();
+    Promise.all(keys.map(loadBuf)).then(function(bufs){
+      if(token !== seqToken) return;
+      var t = audioCtx.currentTime + 0.03;
+      bufs.forEach(function(b){
+        var src = audioCtx.createBufferSource();
+        src.buffer = b;
+        src.connect(audioCtx.destination);
+        src.start(t);
+        t += b.duration;
+        activeSources.push(src);
+      });
+    }).catch(function(){ playSeqFallback(keys, token); });
+  }
+  function stopVoice(){
+    seqToken++;
+    stopSources();
+  }
+  function amountKeys(sen){
+    if(sen === 0) return ['kosong'];
+    var r = Math.floor(sen/100), s = sen%100, out = [];
+    if(r > 0) out.push('r'+r);
+    if(s > 0) out.push('s'+s);
+    return out;
+  }
+  function nameKey(m){ return m.sen >= 100 ? 'r'+(m.sen/100) : 'n'+m.sen; }
+  function beep(good){
+    if(!soundOn) return;
+    try {
+      if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      var t = audioCtx.currentTime;
+      var freqs = good ? [523, 659, 784] : [220, 180];
+      freqs.forEach(function(f, i){
+        var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.12, t + i*0.12);
+        g.gain.exponentialRampToValueAtTime(0.001, t + i*0.12 + 0.25);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(t + i*0.12); o.stop(t + i*0.12 + 0.3);
+      });
+    } catch(e){}
+  }
+  function confetti(){
+    var colors = ['#f472b6','#fbbf24','#34d399','#38bdf8','#fb923c','#a78bfa'];
+    for(var i=0;i<26;i++){
+      var c = document.createElement('div');
+      c.className = 'confetti';
+      c.style.left = (Math.random()*100) + 'vw';
+      c.style.background = colors[i % colors.length];
+      c.style.animationDuration = (1.2 + Math.random()*1.3) + 's';
+      c.style.transform = 'rotate(' + Math.floor(Math.random()*360) + 'deg)';
+      document.body.appendChild(c);
+      (function(el){ setTimeout(function(){ el.remove(); }, 2800); })(c);
+    }
+  }
+
+  $('soundBtn').onclick = function(){
+    soundOn = !soundOn;
+    this.innerHTML = soundOn ? 'SUARA<br>ON' : 'SUARA<br>OFF';
+    this.style.background = soundOn ? '#fbbf24' : '#cbd5e1';
+    if(!soundOn) stopVoice();
+  };
+
+  /* ---------- Galeri ---------- */
+  function renderGallery(){
+    $('gallery').innerHTML = MONEY.map(function(m, i){
+      return '<div class="gCard" data-g="'+i+'">'
+        + '<img src="'+m.img+'" alt="'+m.label+'">'
+        + '<div class="nm">'+m.label+'</div>'
+        + '<div class="val">= '+m.sen+' sen</div></div>';
+    }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-g]'), function(el){
+      el.onclick = function(){
+        var m = MONEY[+el.getAttribute('data-g')];
+        el.classList.remove('bounce'); void el.offsetWidth; el.classList.add('bounce');
+        playSeq(['g'+m.id]);
+        beep(true);
+      };
+    });
+  }
+
+  /* ---------- Palet wang (kongsi antara kira & kedai) ---------- */
+  function renderPalette(elId, onPick){
+    $(elId).innerHTML = MONEY.map(function(m, i){
+      return '<button class="pBtn" data-p="'+i+'"><img src="'+m.img+'" alt="'+m.label+'"><span>'+m.label+'</span></button>';
+    }).join('');
+    Array.prototype.forEach.call($(elId).querySelectorAll('[data-p]'), function(b){
+      b.onclick = function(){ onPick(+b.getAttribute('data-p')); };
+    });
+  }
+  function renderTray(elId, arr){
+    var el = $(elId);
+    if(!arr.length){ el.innerHTML = '<span class="empty">Tekan wang di atas untuk letak di sini</span>'; return; }
+    el.innerHTML = arr.map(function(idx){
+      return '<img src="'+MONEY[idx].img+'" alt="'+MONEY[idx].label+'">';
+    }).join('');
+  }
+  function sum(arr){ return arr.reduce(function(s,i){ return s + MONEY[i].sen; }, 0); }
+  function decompose(sen){
+    var order = [5, 4, 3, 2, 1, 0]; // RM5, RM1, 50, 20, 10, 5 sen
+    var out = [], baki = sen;
+    order.forEach(function(idx){
+      while(baki >= MONEY[idx].sen){ out.push(idx); baki -= MONEY[idx].sen; }
+    });
+    return out;
+  }
+  function visualFromSen(sen){
+    return decompose(sen).map(function(idx){
+      return { img: MONEY[idx].img, note: MONEY[idx].note };
+    });
+  }
+
+  /* ---------- Kira Wang ---------- */
+  var calcArr = [];
+  function updateCalc(){
+    renderTray('calcTray', calcArr);
+    var t = sum(calcArr);
+    $('calcTotal').textContent = fmt(t);
+    $('calcConv').textContent = t + ' sen  =  ' + sebutTotal(t);
+    if(t === 0){ $('calcBreak').innerHTML = ''; return; }
+    $('calcBreak').innerHTML = '<span class="eq">=</span> ' + decompose(t).map(function(idx){
+      return '<img src="'+MONEY[idx].img+'" alt="'+MONEY[idx].label+'" title="'+MONEY[idx].label+'">';
+    }).join('<span class="eq">+</span>');
+  }
+  renderPalette('calcPalette', function(i){
+    if(sum(calcArr) + MONEY[i].sen > HAD){
+      playSeq(['had']);
+      beep(false);
+      return;
+    }
+    calcArr.push(i); updateCalc(); beep(true);
+    playSeq(['jumlah'].concat(amountKeys(sum(calcArr))));
+  });
+  $('calcUndo').onclick = function(){ calcArr.pop(); updateCalc(); };
+  $('calcClear').onclick = function(){ calcArr = []; updateCalc(); };
+  $('calcSpeak').onclick = function(){
+    playSeq(['jumlah'].concat(amountKeys(sum(calcArr))));
+  };
+
+  /* ---------- Kedai Mini ---------- */
+  var shopSel = -1, shopArr = [];
+  function renderShopItems(){
+    $('shopItems').innerHTML = ITEMS.map(function(it, i){
+      return '<div class="sItem'+(shopSel===i?' sel':'')+'" data-s="'+i+'">'
+        + '<div class="icon" style="background:'+it.color+'">'+it.ab+'</div>'
+        + '<div class="nm">'+it.nm+'</div><div class="pr">'+fmt(it.sen)+'</div></div>';
+    }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-s]'), function(el){
+      el.onclick = function(){
+        shopSel = +el.getAttribute('data-s');
+        renderShopItems(); updateShop(); hideSteps();
+        playSeq(['h'+shopSel]);
+      };
+    });
+  }
+  function updateShop(){
+    renderTray('shopTray', shopArr);
+    $('shopPaid').textContent = fmt(sum(shopArr));
+    $('shopTarget').textContent = shopSel < 0 ? 'Pilih barang dahulu'
+      : 'Harga ' + ITEMS[shopSel].nm + ': ' + fmt(ITEMS[shopSel].sen) + ' (' + ITEMS[shopSel].sen + ' sen)';
+  }
+  function hideSteps(){ $('steps').style.display = 'none'; }
+  renderPalette('shopPalette', function(i){
+    shopArr.push(i); updateShop(); hideSteps(); beep(true);
+    playSeq([nameKey(MONEY[i])]);
+  });
+  $('shopUndo').onclick = function(){ shopArr.pop(); updateShop(); hideSteps(); };
+  $('shopClear').onclick = function(){ shopArr = []; shopSel = -1; renderShopItems(); updateShop(); hideSteps(); };
+
+  function stepHtml(n, tx){
+    return '<div class="step"><div class="n">'+n+'</div><div class="tx">'+tx+'</div></div>';
+  }
+  $('kiraBtn').onclick = function(){
+    var el = $('steps');
+    el.style.display = 'block';
+    if(shopSel < 0){
+      el.innerHTML = '<div class="result bad">Pilih barang dahulu!</div>'; beep(false); playSeq(['pilihbarang']); return;
+    }
+    var harga = ITEMS[shopSel].sen, bayar = sum(shopArr);
+    var html = stepHtml(1, 'Harga barang: <b>'+fmt(harga)+' = '+harga+' sen</b>');
+    html += stepHtml(2, 'Wang dibayar: <b>'+fmt(bayar)+' = '+bayar+' sen</b>');
+    if(bayar < harga){
+      var kurang = harga - bayar;
+      html += stepHtml(3, harga+' sen &minus; '+bayar+' sen = <b>'+kurang+' sen</b> lagi diperlukan.');
+      html += '<div class="result bad">Wang tidak cukup! Kurang '+fmt(kurang)+'. Tambah wang lagi.</div>';
+      playSeq(['takcukup','kurang'].concat(amountKeys(kurang)));
+      beep(false);
+    } else {
+      var baki = bayar - harga;
+      html += stepHtml(3, 'Tolak: <b>'+bayar+' sen &minus; '+harga+' sen = '+baki+' sen</b>');
+      html += stepHtml(4, 'Tukar semula: <b>'+baki+' sen = '+fmt(baki)+'</b> ('+sebutTotal(baki)+')');
+      if(baki === 0){
+        html += '<div class="result exact">Bayaran tepat! Tiada baki. Pandai!</div>';
+        playSeq(['tepat']);
+      } else {
+        html += '<div class="result ok">Baki wang: '+fmt(baki)+' ('+baki+' sen). Syabas!</div>';
+        playSeq(['baki'].concat(amountKeys(baki)).concat(['syabas']));
+      }
+      confetti(); beep(true);
+    }
+    el.innerHTML = html;
+  };
+
+  /* ---------- Kuiz ---------- */
+  var quiz = [], qIdx = 0, skor = 0, locked = false, cubaSalah = false;
+  var RMVALS = [50, 100, 150, 200, 250, 300, 400, 500];
+
+  function rnd(n){ return Math.floor(Math.random()*n); }
+  function pick(arr){ return arr[rnd(arr.length)]; }
+  function shuffle(arr){
+    for(var i = arr.length-1; i > 0; i--){ var j = rnd(i+1), t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
+    return arr;
+  }
+  function opts(correct, pool){
+    var set = [correct];
+    var guard = 0;
+    while(set.length < 3 && guard++ < 60){
+      var c = pick(pool);
+      if(set.indexOf(c) < 0) set.push(c);
+    }
+    return shuffle(set);
+  }
+
+  function genSoalan(){
+    var jenis = pick(['nilai','kira','kira','tambah','tambah','tolak','bayar','tukar']);
+    var q = { jenis: jenis, visual: [], text: '', jawapan: '', pilihan: [] };
+    if(jenis === 'nilai'){
+      var m = pick(MONEY);
+      q.text = 'Berapakah nilai wang ini?';
+      q.visual = [{ img: m.img, note: m.note }];
+      q.jawapan = m.label;
+      q.pilihan = opts(m.label, MONEY.map(function(x){ return x.label; }));
+    } else if(jenis === 'kira'){
+      var n = 2 + rnd(3), arr = [], total = 0;
+      for(var i=0;i<n;i++){
+        var mm = pick(MONEY.slice(0,5)); // tanpa RM5 supaya jumlah kecil
+        if(total + mm.sen > HAD){ mm = MONEY[0]; }
+        arr.push(mm); total += mm.sen;
+      }
+      q.text = 'Kira jumlah wang ini.';
+      q.visual = arr.map(function(x){ return { img: x.img, note: x.note }; });
+      q.jawapan = fmt(total);
+      q.pilihan = opts(q.jawapan, RMVALS.map(fmt));
+    } else if(jenis === 'tambah'){
+      var VISVALS = [50, 100, 150, 200];
+      var a = pick(VISVALS), b = pick(VISVALS);
+      q.text = fmt(a) + ' + ' + fmt(b) + ' = ?';
+      q.visual = visualFromSen(a).concat([{ sign:'+' }]).concat(visualFromSen(b));
+      q.jawapan = fmt(a+b);
+      q.pilihan = opts(q.jawapan, RMVALS.map(fmt));
+    } else if(jenis === 'tolak'){
+      var c = pick([150, 200, 300, 500]), d = pick([50, 100]);
+      q.text = fmt(c) + ' \u2212 ' + fmt(d) + ' = ?';
+      q.visual = visualFromSen(c).concat([{ sign:'\u2212' }]).concat(visualFromSen(d));
+      q.jawapan = fmt(c-d);
+      q.pilihan = opts(q.jawapan, RMVALS.map(fmt));
+    } else if(jenis === 'bayar'){
+      var it = pick(ITEMS);
+      var bayar = pick([100, 200, 300, 500].filter(function(x){ return x >= it.sen; }));
+      q.text = 'Harga ' + it.nm.toLowerCase() + ' ' + fmt(it.sen) + '. Bayar dengan wang ini. Berapakah baki?';
+      q.visual = visualFromSen(bayar);
+      q.jawapan = fmt(bayar - it.sen);
+      q.pilihan = opts(q.jawapan, ['RM0.00'].concat(RMVALS.map(fmt)));
+    } else {
+      if(Math.random() < 0.5){
+        var r = 1 + rnd(4);
+        q.text = 'RM' + r + ' = ? sen';
+        q.visual = visualFromSen(r*100);
+        q.jawapan = (r*100) + ' sen';
+        q.pilihan = opts(q.jawapan, [100,200,300,400,500].map(function(x){ return x+' sen'; }));
+      } else {
+        var s = (1 + rnd(4)) * 100;
+        q.text = s + ' sen = RM ?';
+        q.visual = visualFromSen(s);
+        q.jawapan = 'RM' + (s/100);
+        q.pilihan = opts(q.jawapan, [1,2,3,4,5].map(function(x){ return 'RM'+x; }));
+      }
+    }
+    return q;
+  }
+
+  function mulaKuiz(){
+    quiz = []; qIdx = 0; skor = 0;
+    for(var i=0;i<10;i++) quiz.push(genSoalan());
+    $('endScreen').classList.add('hidden');
+    $('quizBody').classList.remove('hidden');
+    paparSoalan();
+  }
+
+  function paparSoalan(){
+    locked = false; cubaSalah = false;
+    var q = quiz[qIdx];
+    $('qProg').textContent = 'Soalan ' + (qIdx+1) + ' / 10';
+    $('qStars').innerHTML = skor + ' &#9733;';
+    $('progFill').style.width = (qIdx*10) + '%';
+    $('qText').textContent = q.text;
+    $('qFb').textContent = ''; $('qFb').className = 'qFb';
+    $('qVisual').className = 'qVisual' + (q.visual.length > 4 ? ' small' : '');
+    $('qVisual').innerHTML = q.visual.map(function(v, i){
+      if(v.sign) return '<span class="plus">'+v.sign+'</span>';
+      return (i>0 && !q.visual[i-1].sign && q.jenis==='kira' ? '<span class="plus">+</span>' : '')
+        + '<img src="'+v.img+'" class="'+(v.note?'note':'')+'" alt="wang">';
+    }).join('');
+    $('choices').innerHTML = q.pilihan.map(function(p, i){
+      return '<button class="choice" data-c="'+i+'">'+p+'</button>';
+    }).join('');
+    Array.prototype.forEach.call($('choices').querySelectorAll('[data-c]'), function(b){
+      b.onclick = function(){ jawab(b); };
+    });
+  }
+
+  function jawab(btn){
+    if(locked) return;
+    var q = quiz[qIdx];
+    var betul = btn.textContent === q.jawapan;
+    if(betul){
+      locked = true;
+      if(!cubaSalah) skor++;
+      btn.classList.add('right');
+      Array.prototype.forEach.call($('choices').querySelectorAll('.choice'), function(b){
+        b.disabled = true;
+      });
+      var fbIdx = rnd(4);
+      $('qFb').textContent = ['Betul! Hebat!', 'Syabas! Pandai!', 'Tepat sekali!', 'Wah, betul!'][fbIdx];
+      $('qFb').classList.add('good');
+      confetti(); beep(true);
+      $('qStars').innerHTML = skor + ' &#9733;';
+      setTimeout(function(){
+        qIdx++;
+        if(qIdx < 10) paparSoalan(); else tamat();
+      }, 1600);
+    } else {
+      cubaSalah = true;
+      btn.classList.add('wrong');
+      btn.disabled = true;
+      $('qFb').textContent = 'Cuba lagi! Kamu pasti boleh.';
+      $('qFb').classList.add('oops');
+      beep(false);
+    }
+  }
+
+  function tamat(){
+    $('progFill').style.width = '100%';
+    $('quizBody').classList.add('hidden');
+    $('endScreen').classList.remove('hidden');
+    $('endScore').textContent = 'Markah kamu: ' + skor + ' / 10';
+    var bintang = skor >= 9 ? 3 : skor >= 6 ? 2 : 1;
+    var s = '';
+    for(var i=0;i<3;i++) s += i < bintang ? '\u2605' : '\u2606';
+    $('endStars').textContent = s;
+    var msg = bintang === 3 ? 'Cemerlang! Kamu juara wang!' : bintang === 2 ? 'Bagus! Teruskan berlatih!' : 'Jangan putus asa! Cuba lagi, pasti boleh!';
+    $('endMsg').textContent = msg;
+    if(bintang >= 2) confetti();
+    beep(bintang >= 2);
+  }
+  $('againBtn').onclick = mulaKuiz;
+
+  /* ---------- Tab ---------- */
+  function showTab(t){
+    $('paneBelajar').classList.toggle('hidden', t !== 'belajar');
+    $('paneLatihan').classList.toggle('hidden', t !== 'latihan');
+    $('tabBelajar').classList.toggle('active', t === 'belajar');
+    $('tabLatihan').classList.toggle('active', t === 'latihan');
+    if(t === 'latihan' && !quiz.length) mulaKuiz();
+    if(t !== 'belajar') $('introVideo').pause();
+  }
+  $('tabBelajar').onclick = function(){ showTab('belajar'); };
+  $('tabLatihan').onclick = function(){ showTab('latihan'); };
+
+  /* ---------- Mula ---------- */
+  renderGallery();
+  updateCalc();
+  renderShopItems();
+  updateShop();
+})();
+</script>
+</body>
+</html>
